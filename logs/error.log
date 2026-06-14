@@ -1,0 +1,81 @@
+2026-05-03 09:41:18,748 | ERROR | preprocess | Unexpected error: module 'pyarabic.araby' has no attribute 'normalize_teh_marbuta'
+Traceback (most recent call last):
+  File "D:\NLP_preorocessing\text-preprocessor\src\routers\preprocess.py", line 17, in preprocess
+    tokens, steps = process_arabic(req)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\services\arabic_service.py", line 28, in process_arabic
+    text = normalize_text(text, "ar")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\utils\normalizer.py", line 34, in normalize_text
+    return normalize_arabic(text)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\utils\normalizer.py", line 19, in normalize_arabic
+    text = araby.normalize_teh_marbuta(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pyarabic.araby' has no attribute 'normalize_teh_marbuta'
+2026-05-03 09:41:24,565 | ERROR | preprocess | Unexpected error: module 'pyarabic.araby' has no attribute 'normalize_teh_marbuta'
+Traceback (most recent call last):
+  File "D:\NLP_preorocessing\text-preprocessor\src\routers\preprocess.py", line 17, in preprocess
+    tokens, steps = process_arabic(req)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\services\arabic_service.py", line 28, in process_arabic
+    text = normalize_text(text, "ar")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\utils\normalizer.py", line 34, in normalize_text
+    return normalize_arabic(text)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\utils\normalizer.py", line 19, in normalize_arabic
+    text = araby.normalize_teh_marbuta(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pyarabic.araby' has no attribute 'normalize_teh_marbuta'
+2026-05-03 09:41:32,064 | ERROR | preprocess | Unexpected error: module 'pyarabic.araby' has no attribute 'normalize_teh_marbuta'
+Traceback (most recent call last):
+  File "D:\NLP_preorocessing\text-preprocessor\src\routers\preprocess.py", line 17, in preprocess
+    tokens, steps = process_arabic(req)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\services\arabic_service.py", line 28, in process_arabic
+    text = normalize_text(text, "ar")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\utils\normalizer.py", line 34, in normalize_text
+    return normalize_arabic(text)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\utils\normalizer.py", line 19, in normalize_arabic
+    text = araby.normalize_teh_marbuta(text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'pyarabic.araby' has no attribute 'normalize_teh_marbuta'
+2026-05-03 11:16:05,102 | ERROR | preprocess | Unexpected error: module 'pyarabic.araby' has no attribute 'light_stem'
+Traceback (most recent call last):
+  File "D:\NLP_preorocessing\text-preprocessor\src\routers\preprocess.py", line 17, in preprocess
+    tokens, steps = process_arabic(req)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\services\arabic_service.py", line 43, in process_arabic
+    tokens = [araby.light_stem(t) for t in tokens]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\services\arabic_service.py", line 43, in <listcomp>
+    tokens = [araby.light_stem(t) for t in tokens]
+              ^^^^^^^^^^^^^^^^
+AttributeError: module 'pyarabic.araby' has no attribute 'light_stem'
+2026-05-03 11:16:06,452 | ERROR | preprocess | Unexpected error: module 'pyarabic.araby' has no attribute 'light_stem'
+Traceback (most recent call last):
+  File "D:\NLP_preorocessing\text-preprocessor\src\routers\preprocess.py", line 17, in preprocess
+    tokens, steps = process_arabic(req)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\services\arabic_service.py", line 43, in process_arabic
+    tokens = [araby.light_stem(t) for t in tokens]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\services\arabic_service.py", line 43, in <listcomp>
+    tokens = [araby.light_stem(t) for t in tokens]
+              ^^^^^^^^^^^^^^^^
+AttributeError: module 'pyarabic.araby' has no attribute 'light_stem'
+2026-05-03 11:16:06,914 | ERROR | preprocess | Unexpected error: module 'pyarabic.araby' has no attribute 'light_stem'
+Traceback (most recent call last):
+  File "D:\NLP_preorocessing\text-preprocessor\src\routers\preprocess.py", line 17, in preprocess
+    tokens, steps = process_arabic(req)
+                    ^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\services\arabic_service.py", line 43, in process_arabic
+    tokens = [araby.light_stem(t) for t in tokens]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\NLP_preorocessing\text-preprocessor\src\services\arabic_service.py", line 43, in <listcomp>
+    tokens = [araby.light_stem(t) for t in tokens]
+              ^^^^^^^^^^^^^^^^
+AttributeError: module 'pyarabic.araby' has no attribute 'light_stem'

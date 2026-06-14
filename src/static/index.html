@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Multilingual Text Preprocessor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .language-selector {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .lang-btn {
+      padding: 8px 24px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      border-color: #4f46e5;
+      background: #4f46e5;
+      color: white;
+    }
+
+    textarea {
+      width: 100%;
+      height: 130px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      resize: vertical;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #4f46e5;
+    }
+
+    textarea[dir="rtl"] {
+      font-family: 'Arial', sans-serif;
+      font-size: 16px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-item:hover {
+      border-color: #4f46e5;
+      background: #f8f7ff;
+    }
+
+    .option-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #4f46e5;
+      cursor: pointer;
+    }
+
+    .option-item label {
+      font-size: 13px;
+      color: #444;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .arabic-only {
+      display: none;
+    }
+
+    .btn-preprocess {
+      width: 100%;
+      padding: 14px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-preprocess:hover {
+      background: #4338ca;
+    }
+
+    .btn-preprocess:disabled {
+      background: #a5a3e8;
+      cursor: not-allowed;
+    }
+
+    .error-box {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .result-box {
+      background: #f8f9fa;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 120px;
+    }
+
+    .result-box h3 {
+      font-size: 13px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .result-box p {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+
+    .result-box[dir="rtl"] p {
+      font-family: 'Arial', sans-serif;
+      font-size: 16px;
+    }
+
+    .steps-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: none;
+    }
+
+    .steps-box h3 {
+      font-size: 13px;
+      color: #16a34a;
+      margin-bottom: 8px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .step-tag {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .tokens-box {
+      margin-top: 12px;
+    }
+
+    .tokens-box h3 {
+      font-size: 13px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .token-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .token-tag {
+      background: #ede9fe;
+      color: #5b21b6;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .spinner {
+      display: none;
+      text-align: center;
+      padding: 10px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>🌐 Multilingual Text Preprocessor</h1>
+      <p>Preprocess English and Arabic text with customizable NLP pipeline steps</p>
+    </div>
+
+    <!-- Input Card -->
+    <div class="card">
+      <h2>Input</h2>
+
+      <!-- Language Selector -->
+      <div class="language-selector">
+        <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+        <button class="lang-btn" onclick="setLanguage('ar')">Arabic العربية</button>
+      </div>
+
+      <!-- Text Input -->
+      <textarea id="inputText" placeholder="Enter your text here..."></textarea>
+    </div>
+
+    <!-- Options Card -->
+    <div class="card">
+      <h2>Preprocessing Options</h2>
+      <div class="options-grid">
+        <div class="option-item">
+          <input type="checkbox" id="lowercase" checked>
+          <label for="lowercase">Lowercase</label>
+        </div>
+        <div class="option-item">
+          <input type="checkbox" id="remove_stopwords" checked>
+          <label for="remove_stopwords">Remove Stopwords</label>
+        </div>
+        <div class="option-item">
+          <input type="checkbox" id="remove_punctuation" checked>
+          <label for="remove_punctuation">Remove Punctuation</label>
+        </div>
+        <div class="option-item">
+          <input type="checkbox" id="remove_urls" checked>
+          <label for="remove_urls">Remove URLs</label>
+        </div>
+        <div class="option-item">
+          <input type="checkbox" id="remove_emails" checked>
+          <label for="remove_emails">Remove Emails</label>
+        </div>
+        <div class="option-item">
+          <input type="checkbox" id="remove_mentions">
+          <label for="remove_mentions">Remove Mentions (@)</label>
+        </div>
+        <div class="option-item">
+          <input type="checkbox" id="remove_hashtags">
+          <label for="remove_hashtags">Remove Hashtags (#)</label>
+        </div>
+        <div class="option-item">
+          <input type="checkbox" id="remove_emojis">
+          <label for="remove_emojis">Remove Emojis</label>
+        </div>
+        <div class="option-item">
+          <input type="checkbox" id="lemmatize">
+          <label for="lemmatize">Lemmatize (EN only)</label>
+        </div>
+        <div class="option-item">
+          <input type="checkbox" id="stemming">
+          <label for="stemming">Stemming</label>
+        </div>
+        <!-- Arabic only option -->
+        <div class="option-item arabic-only" id="arabic_option">
+          <input type="checkbox" id="normalize_arabic" checked>
+          <label for="normalize_arabic">Normalize Arabic</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="card">
+      <button class="btn-preprocess" id="submitBtn" onclick="runPreprocess()">
+        ⚡ Preprocess Text
+      </button>
+      <div class="spinner" id="spinner">Processing...</div>
+      <div class="error-box" id="errorBox"></div>
+    </div>
+
+    <!-- Results Card -->
+    <div class="card" id="resultsCard" style="display:none">
+      <h2>Results</h2>
+
+      <div class="results-grid">
+        <div class="result-box" id="originalBox">
+          <h3>Original Text</h3>
+          <p id="originalText"></p>
+        </div>
+        <div class="result-box" id="processedBox">
+          <h3>Processed Text</h3>
+          <p id="processedText"></p>
+        </div>
+      </div>
+
+      <!-- Steps Applied -->
+      <div class="steps-box" id="stepsBox" style="margin-top:16px">
+        <h3>✅ Steps Applied</h3>
+        <div class="steps-list" id="stepsList"></div>
+      </div>
+
+      <!-- Tokens -->
+      <div class="tokens-box">
+        <h3>Tokens</h3>
+        <div class="token-list" id="tokenList"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentLanguage = "en";
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+
+      // Update buttons
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+
+      // Update textarea direction
+      const textarea = document.getElementById("inputText");
+      if (lang === "ar") {
+        textarea.setAttribute("dir", "rtl");
+        textarea.placeholder = "أدخل النص هنا...";
+        document.getElementById("arabic_option").style.display = "flex";
+        document.getElementById("resultsCard").style.display = "none";
+      } else {
+        textarea.setAttribute("dir", "ltr");
+        textarea.placeholder = "Enter your text here...";
+        document.getElementById("arabic_option").style.display = "none";
+        document.getElementById("resultsCard").style.display = "none";
+      }
+    }
+
+    async function runPreprocess() {
+      const text = document.getElementById("inputText").value.trim();
+
+      // Clear previous results
+      document.getElementById("errorBox").style.display = "none";
+      document.getElementById("resultsCard").style.display = "none";
+
+      if (!text) {
+        showError("Please enter some text before preprocessing.");
+        return;
+      }
+
+      // Build request body
+      const body = {
+        text: text,
+        language: currentLanguage,
+        lowercase: document.getElementById("lowercase").checked,
+        remove_stopwords: document.getElementById("remove_stopwords").checked,
+        remove_punctuation: document.getElementById("remove_punctuation").checked,
+        remove_urls: document.getElementById("remove_urls").checked,
+        remove_emails: document.getElementById("remove_emails").checked,
+        remove_mentions: document.getElementById("remove_mentions").checked,
+        remove_hashtags: document.getElementById("remove_hashtags").checked,
+        remove_emojis: document.getElementById("remove_emojis").checked,
+        lemmatize: document.getElementById("lemmatize").checked,
+        stemming: document.getElementById("stemming").checked,
+        normalize_arabic: document.getElementById("normalize_arabic").checked,
+      };
+
+      // Show spinner
+      document.getElementById("spinner").style.display = "block";
+      document.getElementById("submitBtn").disabled = true;
+
+      try {
+        const res = await fetch("/api/preprocess", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          showError(data.detail || "An error occurred.");
+          return;
+        }
+
+        // Show results
+        displayResults(data);
+
+      } catch (e) {
+        showError("Failed to connect to the server. Make sure the API is running.");
+      } finally {
+        document.getElementById("spinner").style.display = "none";
+        document.getElementById("submitBtn").disabled = false;
+      }
+    }
+
+    function displayResults(data) {
+      const isArabic = currentLanguage === "ar";
+
+      // Original text
+      const originalBox = document.getElementById("originalBox");
+      originalBox.setAttribute("dir", isArabic ? "rtl" : "ltr");
+      document.getElementById("originalText").textContent = data.original_text;
+
+      // Processed text
+      const processedBox = document.getElementById("processedBox");
+      processedBox.setAttribute("dir", isArabic ? "rtl" : "ltr");
+      document.getElementById("processedText").textContent = data.preprocessed_text;
+
+      // Steps
+      const stepsList = document.getElementById("stepsList");
+      stepsList.innerHTML = "";
+      if (data.preprocessing_steps && data.preprocessing_steps.length > 0) {
+        data.preprocessing_steps.forEach(step => {
+          const tag = document.createElement("span");
+          tag.className = "step-tag";
+          tag.textContent = step;
+          stepsList.appendChild(tag);
+        });
+        document.getElementById("stepsBox").style.display = "block";
+      }
+
+      // Tokens
+      const tokenList = document.getElementById("tokenList");
+      tokenList.innerHTML = "";
+      if (data.tokens && data.tokens.length > 0) {
+        data.tokens.forEach(token => {
+          const tag = document.createElement("span");
+          tag.className = "token-tag";
+          tag.textContent = token;
+          tokenList.appendChild(tag);
+        });
+      }
+
+      // Show results card
+      document.getElementById("resultsCard").style.display = "block";
+    }
+
+    function showError(message) {
+      const errorBox = document.getElementById("errorBox");
+      errorBox.textContent = message;
+      errorBox.style.display = "block";
+    }
+  </script>
+</body>
+</html>

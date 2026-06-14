@@ -1,0 +1,50 @@
+2026-05-03 09:36:36,954 | INFO | preprocess | Request received | lang=en | length=44
+2026-05-03 09:36:36,984 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'lowercased', 'removed_punctuation', 'removed_stopwords']
+2026-05-03 09:36:44,951 | INFO | preprocess | Request received | lang=en | length=44
+2026-05-03 09:36:44,951 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_punctuation', 'removed_stopwords']
+2026-05-03 09:36:54,904 | INFO | preprocess | Request received | lang=en | length=44
+2026-05-03 09:36:54,906 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_punctuation', 'removed_stopwords']
+2026-05-03 09:37:05,624 | INFO | preprocess | Request received | lang=en | length=46
+2026-05-03 09:37:05,624 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_punctuation', 'removed_stopwords']
+2026-05-03 09:37:18,854 | INFO | preprocess | Request received | lang=en | length=8
+2026-05-03 09:37:18,855 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_punctuation', 'removed_stopwords']
+2026-05-03 09:37:35,504 | INFO | preprocess | Request received | lang=en | length=12
+2026-05-03 09:37:35,504 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_punctuation', 'removed_stopwords']
+2026-05-03 09:37:42,736 | INFO | preprocess | Request received | lang=en | length=12
+2026-05-03 09:37:43,682 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 09:37:59,170 | INFO | preprocess | Request received | lang=en | length=7
+2026-05-03 09:37:59,170 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 09:39:03,987 | INFO | preprocess | Request received | lang=en | length=7
+2026-05-03 09:39:03,988 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_mentions', 'removed_emojis', 'lowercased', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 09:40:22,734 | INFO | preprocess | Request received | lang=en | length=59
+2026-05-03 09:40:22,734 | INFO | preprocess | Request completed | steps=['lowercased', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 09:41:18,748 | INFO | preprocess | Request received | lang=ar | length=27
+2026-05-03 09:41:24,565 | INFO | preprocess | Request received | lang=ar | length=27
+2026-05-03 09:41:32,064 | INFO | preprocess | Request received | lang=ar | length=27
+2026-05-03 09:46:14,135 | INFO | preprocess | Request received | lang=ar | length=27
+2026-05-03 09:46:14,135 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'normalized_arabic', 'removed_stopwords']
+2026-05-03 10:10:33,331 | INFO | preprocess | Request received | lang=en | length=59
+2026-05-03 10:10:33,335 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'lowercased', 'removed_punctuation', 'removed_stopwords', 'stemmed']
+2026-05-03 11:05:26,844 | INFO | preprocess | Request received | lang=en | length=142
+2026-05-03 11:05:27,834 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_mentions', 'removed_hashtags', 'removed_emojis', 'lowercased', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 11:05:38,591 | INFO | preprocess | Request received | lang=en | length=142
+2026-05-03 11:05:38,591 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_mentions', 'removed_hashtags', 'removed_emojis', 'lowercased', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 11:05:40,322 | INFO | preprocess | Request received | lang=en | length=142
+2026-05-03 11:05:40,322 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_mentions', 'removed_hashtags', 'removed_emojis', 'lowercased', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 11:05:41,435 | INFO | preprocess | Request received | lang=en | length=142
+2026-05-03 11:05:41,435 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_mentions', 'removed_hashtags', 'removed_emojis', 'lowercased', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 11:05:41,939 | INFO | preprocess | Request received | lang=en | length=142
+2026-05-03 11:05:41,939 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_mentions', 'removed_hashtags', 'removed_emojis', 'lowercased', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 11:05:42,498 | INFO | preprocess | Request received | lang=en | length=142
+2026-05-03 11:05:42,498 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_mentions', 'removed_hashtags', 'removed_emojis', 'lowercased', 'removed_punctuation', 'removed_stopwords', 'lemmatized']
+2026-05-03 11:07:29,265 | INFO | preprocess | Request received | lang=ar | length=111
+2026-05-03 11:07:29,267 | INFO | preprocess | Request completed | steps=['removed_urls_emails', 'removed_mentions', 'removed_hashtags', 'removed_emojis', 'normalized_arabic', 'removed_stopwords']
+2026-05-03 11:16:05,102 | INFO | preprocess | Request received | lang=ar | length=58
+2026-05-03 11:16:06,450 | INFO | preprocess | Request received | lang=ar | length=58
+2026-05-03 11:16:06,914 | INFO | preprocess | Request received | lang=ar | length=58
+2026-05-03 11:16:26,761 | INFO | preprocess | Request received | lang=en | length=58
+2026-05-03 11:16:26,762 | INFO | preprocess | Request completed | steps=['removed_stopwords', 'stemmed']
+2026-05-03 11:17:01,746 | INFO | preprocess | Request received | lang=en | length=100
+2026-05-03 11:17:01,747 | INFO | preprocess | Request completed | steps=['lowercased', 'removed_punctuation', 'removed_stopwords', 'stemmed']
+2026-05-03 11:19:30,672 | INFO | preprocess | Request received | lang=en | length=116
+2026-05-03 11:19:30,673 | INFO | preprocess | Request completed | steps=['removed_mentions', 'removed_hashtags', 'lowercased', 'removed_punctuation', 'removed_stopwords', 'stemmed']
